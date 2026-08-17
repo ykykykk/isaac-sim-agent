@@ -1,0 +1,20 @@
+{
+  "name": "isaac-sim-agent-local",
+  "interface": {
+    "displayName": "Isaac Sim Agent Local"
+  },
+  "plugins": [
+    {
+      "name": "isaac-sim-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/isaac-sim-agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
