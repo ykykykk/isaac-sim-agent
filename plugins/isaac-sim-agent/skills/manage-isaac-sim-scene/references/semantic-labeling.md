@@ -47,6 +47,18 @@ Reopen every targeted file and compare exact prim paths, taxonomy values, docume
 
 Restore the intended entry stage, inspect representative composed prims, and query semantics through the actual downstream API. For Replicator, inspect the concrete prim output rather than treating query construction as a result. Count returned object roots and check for wrapper/payload duplicates, inherited component labels, and class overrides.
 
+### Clean up verification-created runtime objects
+
+Replicator semantic queries can create a runtime OmniGraph such as `/Replicator/SDGPipeline`, with nodes such as `OgnGetPrims` and `OnImpulseEvent`. Query success does not remove that graph automatically.
+
+1. Before verification, record whether `/Replicator`, render products, annotators, writers, temporary cameras, or similarly named runtime objects already exist. Track the exact paths or handles created by the current verification.
+2. Preserve the required query, visual, or annotator evidence first. Stop or release any current consumers before cleanup.
+3. After verification, cleanup is allowed and normally preferred for objects created only by the current verification. Remove only those newly created paths or handles; never remove a pre-existing or user-owned Replicator graph, writer, annotator, render product, camera, or pipeline.
+4. If the user asks to keep the current runtime state, do not clean it up. Do not save a transient validation graph into a source asset merely to preserve verification state.
+5. After cleanup, recheck the stage tree, active stage identity, semantic query target labels, console state, and source-asset hash or persistence state. A successful removal call alone is not proof that the asset and visible session were preserved.
+
+Prefer a session layer or temporary verification stage when the connected Isaac Sim version supports it. If a transient graph is authored into the asset edit target, remove it before saving and prove that only the intended semantic edits persist.
+
 ### Visual or annotator proof
 
 When the requested outcome is semantic segmentation, instance segmentation, or bounding boxes, inspect the corresponding Ground Truth/annotator output or visualization. A clean layer read-back or Replicator path query does not by itself prove rendered annotation correctness.

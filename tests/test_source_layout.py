@@ -33,6 +33,11 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertIn("world-space bounds", text)
         self.assertIn("wait_for_result()", text)
         self.assertIn("stronger layer", text)
+        self.assertIn("/Replicator/SDGPipeline", text)
+        self.assertIn("created only by the current verification", text)
+        self.assertIn("pre-existing or user-owned Replicator graph", text)
+        self.assertIn("source-asset hash", text)
+        self.assertIn("asks to keep the current runtime state", text)
 
 
 if __name__ == "__main__":
