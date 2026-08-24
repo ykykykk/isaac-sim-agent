@@ -19,9 +19,17 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertTrue((skill / "SKILL.md").is_file())
         self.assertTrue((skill / "references/mcp-routing.md").is_file())
         self.assertTrue((skill / "references/usd-stage-workflow.md").is_file())
+        self.assertTrue((skill / "references/semantic-labeling.md").is_file())
         self.assertTrue((skill / "references/materials-and-lighting.md").is_file())
+
+    def test_semantic_labeling_reference_preserves_project_boundary(self) -> None:
+        path = ROOT / "plugins/isaac-sim-agent/skills/manage-isaac-sim-scene/references/semantic-labeling.md"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("project-local taxonomy contract", text)
+        self.assertIn("wrapper", text)
+        self.assertIn("Replicator", text)
+        self.assertIn("Ground Truth", text)
 
 
 if __name__ == "__main__":
     unittest.main()
-

@@ -1,0 +1,40 @@
+# USD semantic labeling workflow
+
+## Keep the taxonomy project-local
+
+Read the consuming project's project-local taxonomy contract before authoring labels. That contract owns the exact taxonomy names, label vocabulary, file/path mapping, exclusions, and inference rules. This Agent owns only the reusable workflow and must not import one project's labels into another project.
+
+Use filenames as evidence only when the project contract defines an anchored, exhaustive pattern. Classify every production USD as planned, explicitly skipped, or an error; a near match must fail closed instead of receiving a guessed label. Keep per-frame state, action results, and other runtime annotations out of stable source-asset labels unless the project contract explicitly makes them persistent metadata.
+
+## Choose one semantic object root
+
+- Put the object's primary `class` on the prim that represents one countable semantic object in the composed stage.
+- Do not repeat the same `class` on both a wrapper and its referenced or payload root. Inherited labels can make one physical object appear twice to consumers.
+- Use a component taxonomy such as `part` for wheels, buckets, stones, or other subcomponents when a second `class` would override or duplicate the parent object's identity.
+- Keep orthogonal facts in separate project-owned taxonomies, for example hierarchy, material kind, generation stage, or source shape. Taxonomy names and allowed values still come from the project contract.
+- Inspect applied schemas and authored labels on the wrapper, payload/reference root, instance/prototype boundary, and representative descendants before choosing the authoring prim.
+
+## Author safely in the connected host
+
+1. Confirm the user-visible stage, then inventory the exact production scope, exclusions, file sizes, timestamps, dependencies, and current label state.
+2. Produce a dry-run manifest with one explicit rule for every target file and prim. Record pre-change hashes and make a verified recoverable backup before broad writes.
+3. Probe the connected Isaac Sim version for its supported semantic authoring API. Prefer the installed Isaac utility that accepts a `Usd.Prim`; do not assume a documentation example's `pxr.Semantics` symbol is present.
+4. Author only taxonomies owned by the project contract. Preserve unrelated schemas, labels, metadata, composition arcs, transforms, variants, materials, and instancing.
+5. Make the operation idempotent. Replacing a taxonomy means comparing the current and desired values first. If an owned taxonomy is intentionally cleared, verify whether the helper left an empty attribute or applied schema; remove that empty owned property/schema only when the project contract authorizes removal and the pre-state is recoverable.
+6. Save and reopen every changed layer through USD/Isaac APIs. Never patch `.usdc` bytes or assume `.usd` is text.
+
+## Prove the result at three boundaries
+
+### Authored layers
+
+Reopen every targeted file and compare exact prim paths, taxonomy values, documentation, hashes, and relative references with the manifest. Run the batch twice; the second apply must report zero changes.
+
+### Composed stage and consumer query
+
+Restore the intended entry stage, inspect representative composed prims, and query semantics through the actual downstream API. For Replicator, inspect the concrete prim output rather than treating query construction as a result. Count returned object roots and check for wrapper/payload duplicates, inherited component labels, and class overrides.
+
+### Visual or annotator proof
+
+When the requested outcome is semantic segmentation, instance segmentation, or bounding boxes, inspect the corresponding Ground Truth/annotator output or visualization. A clean layer read-back or Replicator path query does not by itself prove rendered annotation correctness.
+
+Run `usdchecker` or `UsdUtils.ComplianceChecker`, reference-existence checks, and console review after mutation. Compare any compliance findings with the pre-change baseline so pre-existing material or exporter issues are not misreported as labeling regressions. Restore the user's original stage when batch verification opened other assets, and report which of authored, composed, consumer, visual, and persistence boundaries were actually proven.

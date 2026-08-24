@@ -1,7 +1,7 @@
 {
   "name": "isaac-sim-agent",
-  "version": "1.0.0+codex.20260817022045",
-  "description": "MCP-first Isaac Sim and USD stage, composition, material, lighting, and scripting workflows.",
+  "version": "1.0.0+codex.20260824074441",
+  "description": "MCP-first Isaac Sim and USD stage, composition, semantic labeling, material, lighting, and scripting workflows.",
   "author": {
     "name": "Local 3D workflow team"
   },
@@ -9,7 +9,7 @@
   "interface": {
     "displayName": "Isaac Sim Agent",
     "shortDescription": "MCP-first Isaac Sim and USD scene workflows.",
-    "longDescription": "Inspect, edit, and validate the active Isaac Sim USD stage, including composition arcs, prims, transforms, materials, textures, lights, and host automation.",
+    "longDescription": "Inspect, edit, and validate the active Isaac Sim USD stage, including composition arcs, prims, semantic labels, transforms, materials, textures, lights, and host automation.",
     "developerName": "Local 3D workflow team",
     "category": "Developer Tools",
     "capabilities": [

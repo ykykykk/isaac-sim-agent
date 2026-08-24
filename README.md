@@ -15,6 +15,7 @@
 - 连接并核对用户可见的 Isaac Sim 会话与当前 USD stage；
 - 检查 layer、defaultPrim、payload/reference/sublayer、prim path 和组合错误；
 - 修改并回读材质、纹理、灯光、变换和属性；
+- 依据消费项目的本地 taxonomy 契约，为语义对象与组件添加标签，并验证 Replicator/Ground Truth 消费边界；
 - 在 Isaac Sim 宿主中运行 `omni.*`/`pxr` 自动化，并保持显式 seed；
 - 用控制台、stage 回读、`usdchecker`、引用检查和视觉证据验证结果。
 
@@ -36,4 +37,3 @@ codex plugin add 'isaac-sim-agent@isaac-sim-agent-local'
 3. 使用系统 `plugin-creator` 更新插件 cachebuster。
 4. 重新安装 `isaac-sim-agent@isaac-sim-agent-local`。
 5. 比较源码与安装缓存，并在新任务验证触发。
-

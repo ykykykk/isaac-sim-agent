@@ -1,6 +1,6 @@
 ---
 name: manage-isaac-sim-scene
-description: Inspect, edit, and validate live Isaac Sim USD stages with an MCP-first workflow. Use for Isaac Sim scenes, USD/USDA/USDC layers, stage and prim inspection, defaultPrim, payload/reference/sublayer composition, transforms, materials, textures, normal maps, lights, rendering, omni.usd or pxr automation, deterministic randomization, broken asset paths, and Isaac Sim runtime troubleshooting; do not use for Houdini, Blender, or generic USD text work that does not involve an Isaac Sim stage.
+description: Inspect, edit, and validate live Isaac Sim USD stages with an MCP-first workflow. Use for Isaac Sim scenes, USD/USDA/USDC layers, stage and prim inspection, defaultPrim, payload/reference/sublayer composition, semantic labels and taxonomies, transforms, materials, textures, normal maps, lights, rendering, omni.usd or pxr automation, deterministic randomization, broken asset paths, and Isaac Sim runtime troubleshooting; do not use for Houdini, Blender, or generic USD text work that does not involve an Isaac Sim stage.
 ---
 
 # Manage Isaac Sim scenes
@@ -22,6 +22,7 @@ Use direct text editing only for confirmed text sources such as `.usda`, Python,
 ## Route detailed work
 
 - For layer stacks, `defaultPrim`, payload/reference/sublayer diagnosis, prim targets, edit targets, overrides, relative paths, and composition validation, read `references/usd-stage-workflow.md`.
+- For semantic roots, taxonomy ownership, component versus object labels, batch authoring, Replicator query checks, and Ground Truth proof boundaries, read `references/semantic-labeling.md`.
 - For material bindings, OmniPBR/MDL/MaterialX/USD Preview distinctions, texture resolution, normal-map orientation, and live lights, read `references/materials-and-lighting.md`.
 - For `omni.*`/`pxr` host scripts, explicit seeds, idempotence, safe saving, and evidence levels, read `references/scripting-and-validation.md`.
 

@@ -7,6 +7,7 @@
 - Before mutation, return stage identity and prove every target prim exists. Refuse broad wildcard edits when the requested targets can be enumerated.
 - Keep randomization deterministic with an explicit seed and report realized values.
 - Avoid saving from a helper until the same script or a follow-up probe has read back the requested attributes and the console is clean of new relevant errors.
+- Probe the connected Isaac Sim version for the semantic API actually available. Do not assume a guide's `pxr.Semantics` symbol exists when the installed Isaac utilities expose the supported authoring helper elsewhere.
 
 ## Validation levels
 
@@ -18,6 +19,6 @@ Distinguish these claims:
 4. USD validation: `usdchecker` and referenced-path checks pass where available.
 5. Visual validation: viewport or render confirms camera, scale, axes, geometry, materials, and lighting.
 6. Persistence: the intended layer or derived stage was saved and can be reopened with the same result.
+7. Consumer validation: the downstream consumer, such as Replicator or Ground Truth, resolves the intended semantic objects without duplicate wrapper/payload identities.
 
 Do not collapse these into one success statement. Report the highest level actually proven and list missing levels.
-

@@ -18,6 +18,7 @@ REQUIRED = [
     SKILL / "agents" / "openai.yaml",
     SKILL / "references" / "mcp-routing.md",
     SKILL / "references" / "usd-stage-workflow.md",
+    SKILL / "references" / "semantic-labeling.md",
     SKILL / "references" / "materials-and-lighting.md",
     SKILL / "references" / "scripting-and-validation.md",
 ]
