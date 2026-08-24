@@ -22,7 +22,7 @@ Use direct text editing only for confirmed text sources such as `.usda`, Python,
 ## Route detailed work
 
 - For layer stacks, `defaultPrim`, payload/reference/sublayer diagnosis, prim targets, edit targets, overrides, relative paths, and composition validation, read `references/usd-stage-workflow.md`.
-- For semantic roots, taxonomy ownership, component versus object labels, batch authoring, Replicator query checks, and Ground Truth proof boundaries, read `references/semantic-labeling.md`.
+- For visual taxonomy derivation, opaque DCC names, semantic roots, taxonomy ownership, component versus object labels, batch authoring, Replicator query checks, and Ground Truth proof boundaries, read `references/semantic-labeling.md`.
 - For material bindings, OmniPBR/MDL/MaterialX/USD Preview distinctions, texture resolution, normal-map orientation, and live lights, read `references/materials-and-lighting.md`.
 - For `omni.*`/`pxr` host scripts, explicit seeds, idempotence, safe saving, and evidence levels, read `references/scripting-and-validation.md`.
 

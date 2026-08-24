@@ -1,6 +1,6 @@
 {
   "name": "isaac-sim-agent",
-  "version": "1.0.0+codex.20260824074441",
+  "version": "1.0.0+codex.20260824081553",
   "description": "MCP-first Isaac Sim and USD stage, composition, semantic labeling, material, lighting, and scripting workflows.",
   "author": {
     "name": "Local 3D workflow team"

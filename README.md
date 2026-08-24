@@ -15,7 +15,7 @@
 - 连接并核对用户可见的 Isaac Sim 会话与当前 USD stage；
 - 检查 layer、defaultPrim、payload/reference/sublayer、prim path 和组合错误；
 - 修改并回读材质、纹理、灯光、变换和属性；
-- 依据消费项目的本地 taxonomy 契约，为语义对象与组件添加标签，并验证 Replicator/Ground Truth 消费边界；
+- 依据多视角、包围盒、材质和重复空间结构识别不透明 DCC 对象，并按消费项目的本地 taxonomy 契约添加标签、验证 Replicator/Ground Truth 消费边界；
 - 在 Isaac Sim 宿主中运行 `omni.*`/`pxr` 自动化，并保持显式 seed；
 - 用控制台、stage 回读、`usdchecker`、引用检查和视觉证据验证结果。
 

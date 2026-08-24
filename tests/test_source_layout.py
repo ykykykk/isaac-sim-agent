@@ -29,6 +29,10 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertIn("wrapper", text)
         self.assertIn("Replicator", text)
         self.assertIn("Ground Truth", text)
+        self.assertIn("opaque DCC names", text)
+        self.assertIn("world-space bounds", text)
+        self.assertIn("wait_for_result()", text)
+        self.assertIn("stronger layer", text)
 
 
 if __name__ == "__main__":
