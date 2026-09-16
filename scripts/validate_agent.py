@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN = ROOT / "plugins" / "isaac-sim-agent"
+PLUGIN = ROOT / "plugins" / "isaac-sim"
 SKILL = PLUGIN / "skills" / "manage-isaac-sim-scene"
 
 REQUIRED = [
@@ -31,8 +31,8 @@ def main() -> None:
             errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
     manifest = json.loads((PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    if manifest.get("name") != "isaac-sim-agent":
-        errors.append("Plugin name must be isaac-sim-agent")
+    if manifest.get("name") != "isaac-sim":
+        errors.append("Plugin name must be isaac-sim")
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", manifest.get("version", "")):
         errors.append("Plugin version is not semver-like")
 
@@ -40,8 +40,8 @@ def main() -> None:
     if marketplace.get("name") != "isaac-sim-agent-local":
         errors.append("Marketplace name must be isaac-sim-agent-local")
     entries = marketplace.get("plugins", [])
-    if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/isaac-sim-agent":
-        errors.append("Marketplace must point to ./plugins/isaac-sim-agent")
+    if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/isaac-sim":
+        errors.append("Marketplace must point to ./plugins/isaac-sim")
 
     skill_text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
     if not re.match(r"^---\nname: manage-isaac-sim-scene\ndescription: .+\n---\n", skill_text):
@@ -62,7 +62,7 @@ def main() -> None:
 
     if errors:
         raise SystemExit("\n".join(f"ERROR: {error}" for error in errors))
-    print(f"PASS: isaac-sim-agent source validated ({len(REQUIRED)} required files)")
+    print(f"PASS: isaac-sim source validated ({len(REQUIRED)} required files)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # Isaac Sim materials and lighting
 
+Material/light read-back, asset traversal, viewport screenshots, and render comparison in this reference are explicit-check mode only. In default edit mode, make the requested change and leave visual acceptance to the user.
+
 ## Materials and textures
 
 1. Inspect the bound material, shader implementation, inputs, texture asset paths, color space, UV primvar, tangent/normal conventions, and inherited or collection bindings.
@@ -18,4 +20,3 @@
 ## Reporting
 
 Report the authored layer, material or light prim, binding target, changed inputs, path portability, console state, render/viewport evidence, and any renderer or shader feature that could not be validated.
-

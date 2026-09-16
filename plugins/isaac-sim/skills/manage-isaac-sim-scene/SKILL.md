@@ -7,15 +7,28 @@ description: Inspect, edit, and validate live Isaac Sim USD stages with an MCP-f
 
 Treat the connected user-visible Isaac Sim stage and its composed prims as authoritative. Keep source layers portable, prefer narrow overrides, and distinguish live execution, stage read-back, USD validation, visual proof, and saved persistence.
 
+Use the external **Tim0320/IsaacSim-MCP** server, registered as `isaac-sim-live`.
+Read `references/mcp-routing.md` for its tools, discovery and upstream manuals.
+
+## Checking mode
+
+By default, inspect only enough live state to identify and edit the correct target. After the change,
+stop without broad prim read-back, console review, `usdchecker`, reference traversal, screenshots,
+renders, reopening, or visual acceptance. Perform only the smallest format, target, relationship,
+save, or error-directed check needed to catch an obvious failure or avoid destructive, data-loss,
+serious configuration, or security risk. When the user explicitly asks to inspect, check, validate,
+test, audit, confirm, or recheck, perform comprehensive task-appropriate live, USD, persistence, and
+visual checking instead.
+
 ## Execute the live workflow
 
 1. Read the consuming project's `AGENTS.md` and any project map it names. Use project-defined entry layers, prim roots, units, axes, and save policy; do not infer them from filenames.
 2. Read `references/mcp-routing.md`, check the Isaac Sim MCP connection, and confirm the connected application and current root layer are the user's intended visible session.
-3. Record the target layer's path, format, size, timestamp, layer dependencies, edit target, nearby variants, and requested deliverable before mutation.
-4. Inspect the stage root/session layers, layer stack, `defaultPrim`, target prims, composition arcs, transforms, material bindings, attributes, and current console errors.
+3. Record only the target layer identity, edit target, and requested deliverable needed to avoid editing the wrong stage or layer.
+4. Inspect only the target prims, attributes, relationships, and composition state required for the requested change.
 5. Make the smallest change through the live stage. Prefer an override or sublayer over rewriting a large composed asset, and use host code only when a narrower semantic operation is unavailable.
-6. Query the same prims, attributes, bindings, composition, and console state again. Capture a viewport or render when appearance changed.
-7. Run available USD and reference checks, save only the verified intended layer or derived stage, and report every validation level not performed.
+6. In default mode, stop after the mutation succeeds; perform at most the smallest applicable key-object, relationship, save, or error-directed check.
+7. In explicit checking mode, query relevant changed state, console output, composition, references, USD validity, persistence, and visual result as required by the request.
 
 Use direct text editing only for confirmed text sources such as `.usda`, Python, Markdown, JSON, or TOML. Treat `.usd` as binary until its header proves otherwise, and never patch `.usdc` bytes.
 
@@ -36,6 +49,10 @@ Use direct text editing only for confirmed text sources such as `.usda`, Python,
 
 ## Validate and report
 
-Read changed live state back and inspect `get_isaac_console_errors_warnings`. When tooling is available, run `usdchecker` and verify every referenced asset exists relative to its authoring layer. For visual changes, confirm the intended camera, scale, axes, geometry, materials, textures, and lighting in a viewport image or render. If the host is unavailable, separate static checks from unperformed live, visual, and persistence validation.
+The checks in this section run only after an explicit user checking request. Read relevant changed live state back and inspect `get_isaac_logs` with `clear=false`, using command IDs when available. When applicable, run `usdchecker` and verify referenced assets relative to their authoring layers. For visual changes, confirm the requested camera, scale, axes, geometry, materials, textures, and lighting in a viewport image or render. If the host is unavailable, separate static checks from unperformed live, visual, and persistence validation.
 
-Report the selected source and edit target, MCP connection and stage identity, changed layers/prims/attributes/files, composition and console evidence, USD checks, visual proof, saved result, and any remaining user action. A successful script call, existing layer, or authored prim is not proof that the composed and rendered result is correct.
+Report the selected source and edit target, changed layers/prims/attributes/files, saved result, checks actually performed, and any remaining user action. Never claim unperformed live, USD, persistence, or visual checking passed.
+
+## Execution environment
+
+Use PowerShell 7+ and UTF-8 for Windows helper scripts. Follow the current user filesystem policy for destructive changes. Project entry layers, prim paths, texture layouts, units, coordinates and save policy must come from the current project/stage, never from example values.

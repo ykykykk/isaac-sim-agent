@@ -1,5 +1,7 @@
 # Isaac Sim scripting and validation
 
+All validation ladders, console review, reruns, USD checks, screenshots, renders, and persistence proof in this reference are explicit-check mode only unless the smallest check is required to prevent destructive, data-loss, serious configuration, or security risk.
+
 ## Host execution
 
 - Run scripts importing `omni.*`, `carb`, or Isaac extensions inside the connected Isaac Sim process or its supported runtime, not stock Python.

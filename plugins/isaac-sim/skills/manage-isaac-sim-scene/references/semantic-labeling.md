@@ -1,5 +1,7 @@
 # USD semantic labeling workflow
 
+Semantic read-back, Replicator queries, Ground Truth proof, screenshots, and full consistency checks in this reference run only when the user explicitly requests checking. Default edits stop after the requested authoring operation and the smallest necessary safety check.
+
 ## Keep the taxonomy project-local
 
 Read the consuming project's project-local taxonomy contract before authoring labels. That contract owns the exact taxonomy names, label vocabulary, file/path mapping, exclusions, and inference rules. This Agent owns only the reusable workflow and must not import one project's labels into another project.

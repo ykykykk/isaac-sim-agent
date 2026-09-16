@@ -1,5 +1,7 @@
 # USD stage and composition workflow
 
+Validation, reference traversal, reopening, and composed-stage proof in this reference are explicit-check mode only. Default edits use only the smallest target, format, relationship, save, or destructive-risk check.
+
 ## Identify the authored target
 
 Before editing, record:
@@ -24,4 +26,3 @@ Do not infer that a payload failure is a missing file. Inspect the referenced la
 ## Validate composition
 
 After editing, reopen or reload the affected layer when appropriate, read the same prim and layer-stack facts back, inspect unresolved paths and console warnings, and run `usdchecker` plus reference-existence checks when tools are available. For a payload or reference, prove that the composed prim exists and contains the expected payload geometry or attributes; successful layer creation alone is insufficient.
-
