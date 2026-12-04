@@ -4,8 +4,8 @@
 
 For Isaac Sim extension, API, code-example, instruction, or setting discovery, use
 NVIDIA's official [Isaac Sim MCP](https://github.com/NVIDIA-Omniverse/kit-usd-agents/tree/main/source/mcp/isaacsim_mcp),
-registered as `isaac-sim-docs`. Default to Isaac Sim `6.2` for new work; on this
-machine the verified installation is `F:/isaac-sim/6.2.0`. Set `MCP_ISAACSIM_VERSION` to
+registered as `isaac-sim-docs`. Default to Isaac Sim `6.2` for new work (resolve
+the local installation root from your environment or client configuration). Set `MCP_ISAACSIM_VERSION` to
 `6.2` by default, or to another version explicitly selected by the user. Verify the
 connected runtime with `get_capabilities`; older runtime results must not be
 represented as 6.2 validation. Prefer its five documentation tools before
@@ -19,7 +19,8 @@ repository search or general web search:
 
 This route is documentation-only and does not prove or modify live stage state.
 
-Use [Tim0320/IsaacSim-MCP](https://github.com/Tim0320/IsaacSim-MCP),
+Use [ykykykk/IsaacSim-MCP](https://github.com/ykykykk/IsaacSim-MCP) (based on
+[Tim0320/IsaacSim-MCP](https://github.com/Tim0320/IsaacSim-MCP)),
 registered in the client as `isaac-sim-live`. The external Python MCP server uses stdio;
 the Isaac extension `isaac.sim.mcp_extension` receives local TCP commands on port 8766.
 Resolve installation paths from the current client's configuration.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tune PhysX Particles"
+  short_description: "Balance GPU particle speed and granular behavior"
+  default_prompt: "Use $tune-physx-particle-performance to diagnose a slow or sticky granular pile in Isaac Sim."

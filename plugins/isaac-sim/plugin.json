@@ -1,0 +1,15 @@
+{
+  "name": "isaac-sim",
+  "displayName": "Isaac Sim",
+  "version": "1.0.0",
+  "description": "MCP-first Isaac Sim USD scene and GPU PhysX particle workflows, including pile authoring, collision, tuning, chunking, and state baking.",
+  "author": {
+    "name": "Local 3D workflow team"
+  },
+  "repository": "https://github.com/ykykykk/isaac-sim-agent",
+  "suggestedPrompts": [
+    "Inspect the active Isaac Sim stage and diagnose this missing payload or prim.",
+    "Update this Isaac Sim material or light, then stop so I can verify the live stage result.",
+    "Audit this USD composition and relative texture paths before saving."
+  ]
+}

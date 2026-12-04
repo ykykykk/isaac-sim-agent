@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bake PhysX Particle State"
+  short_description: "Save settled particles as their initial state"
+  default_prompt: "Use $bake-physx-particle-state to capture the current Isaac Sim particle arrangement as its zero-velocity initial state."

@@ -1,4 +1,4 @@
-interface:
-  display_name: "Isaac Sim Agent"
-  short_description: "MCP-first Isaac Sim and USD scene workflows"
-  default_prompt: "Use $manage-isaac-sim-scene to inspect and update the active Isaac Sim USD stage, then stop so I can test and review it manually."
+interface:
+  display_name: "Isaac Sim Agent"
+  short_description: "Edit Isaac Sim stages and USD composition"
+  default_prompt: "Use $manage-isaac-sim-scene to complete the requested work on the active Isaac Sim stage."

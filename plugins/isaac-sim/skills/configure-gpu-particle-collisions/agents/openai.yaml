@@ -1,0 +1,4 @@
+interface:
+  display_name: "GPU Particle Collisions"
+  short_description: "Configure GPU-compatible particle contact shapes"
+  default_prompt: "Use $configure-gpu-particle-collisions to fix bucket and wheel contact with GPU particles."

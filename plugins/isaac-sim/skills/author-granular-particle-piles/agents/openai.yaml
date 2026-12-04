@@ -1,0 +1,4 @@
+interface:
+  display_name: "Author Granular Piles"
+  short_description: "Create staggered solid-particle pile layouts"
+  default_prompt: "Use $author-granular-particle-piles to build a staggered small-stone pile in the open Isaac Sim stage."

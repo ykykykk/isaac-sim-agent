@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chunk PhysX Particles"
+  short_description: "Spatial chunks and a bounded active particle set"
+  default_prompt: "Use $chunk-physx-particles to split the open Isaac Sim particle pile into spatial chunks with a bounded active region."
