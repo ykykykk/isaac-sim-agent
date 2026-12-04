@@ -43,7 +43,7 @@
 [NVIDIA Isaac Sim MCP](https://github.com/NVIDIA-Omniverse/kit-usd-agents/tree/main/source/mcp/isaacsim_mcp)，
 注册名为 `isaac-sim-docs`。实时场景操作使用
 [ykykykk/IsaacSim-MCP](https://github.com/ykykykk/IsaacSim-MCP)（基于 [Tim0320/IsaacSim-MCP](https://github.com/Tim0320/IsaacSim-MCP)），注册名为
-`isaac-sim-live`；它以 stdio 与客户端通信，再经本机 TCP `8766` 连接 Isaac 的
+`isaac-sim-live`；它以 stdio 与客户端通信，再经本机默认 TCP 端口 `8766`（可通过 `ISAAC_MCP_PORT` 覆盖）连接 Isaac 的
 `isaac.sim.mcp_extension`。
 安装与启动以该仓库的 Windows 指南为准；本插件的
 `skills/manage-isaac-sim-scene/references/mcp-routing.md`（位于 `plugins/isaac-sim/`）维护任务调用规则。

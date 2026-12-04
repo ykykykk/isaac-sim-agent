@@ -12,6 +12,7 @@ _chunks = None
 _next_switch_tick = 0
 _timeline_sub = None
 _root_path = None
+_stage = None
 
 
 def _on_timeline_event(event):
@@ -19,11 +20,13 @@ def _on_timeline_event(event):
     if event.type != omni.timeline.TimelineEventType.STOP.value or _chunks is None:
         return
     stage = omni.usd.get_context().get_stage()
-    if stage is None:
+    if stage is None or (_stage is not None and stage is not _stage):
         return
     root = stage.GetPrimAtPath(_root_path)
     mode = root.GetAttribute("chunk:activationMode") if root else None
     if not mode or mode.Get() not in ("contact_latched", "prewarm_latched"):
+        return
+    if not all(e.IsValid() and c.IsValid() and p.IsValid() and v.IsValid() for e, c, _, _, _, p, v, _, _ in _chunks):
         return
     for enabled, collision, _, _, _, points, velocities, baked, _ in _chunks:
         enabled.Set(False)
@@ -36,7 +39,7 @@ def _on_timeline_event(event):
 
 def _tool_overlap_chunk(chunks, bucket, margin):
     """Return one inactive chunk whose expanded bounds meet a bucket collider."""
-    bucket_path = str(bucket.GetPath()) + "/collisions/"
+    bucket_prefix = str(bucket.GetPath()).rstrip("/")
     bucket_box = UsdGeom.BBoxCache(
         Usd.TimeCode.Default(), [UsdGeom.Tokens.default_, UsdGeom.Tokens.render]
     ).ComputeWorldBound(bucket).ComputeAlignedBox()
@@ -56,7 +59,8 @@ def _tool_overlap_chunk(chunks, bucket, margin):
         found = [False]
 
         def on_hit(hit):
-            if str(hit.collision).startswith(bucket_path):
+            hit_path = str(hit.collision)
+            if hit_path == bucket_prefix or hit_path.startswith(bucket_prefix + "/"):
                 found[0] = True
                 return False
             return True
@@ -69,10 +73,11 @@ def _tool_overlap_chunk(chunks, bucket, margin):
 
 
 def setup(db):
-    global _tick, _chunks, _next_switch_tick, _timeline_sub, _root_path
+    global _tick, _chunks, _next_switch_tick, _timeline_sub, _root_path, _stage
     _tick = 0
     _chunks = None
     _next_switch_tick = 0
+    _stage = None
     _root_path = str(db.node.get_prim_path()).rsplit("/", 2)[0] + "/Chunks"
     _timeline_sub = omni.timeline.get_timeline_interface().get_timeline_event_stream().create_subscription_to_pop(
         _on_timeline_event, name="particle_chunk_reset_on_stop"
@@ -80,12 +85,17 @@ def setup(db):
 
 
 def cleanup(db):
-    global _timeline_sub
+    global _tick, _chunks, _next_switch_tick, _timeline_sub, _root_path, _stage
     _timeline_sub = None
+    _chunks = None
+    _stage = None
+    _root_path = None
+    _tick = 0
+    _next_switch_tick = 0
 
 
 def compute(db):
-    global _tick, _chunks, _next_switch_tick
+    global _tick, _chunks, _next_switch_tick, _stage
     _tick += 1
     stage = omni.usd.get_context().get_stage()
     graph_path = str(db.node.get_prim_path()).rsplit("/", 2)[0]
@@ -97,12 +107,18 @@ def compute(db):
         raise RuntimeError("chunk:updateEvery must be positive")
 
     if _chunks is None:
+        _stage = stage
         _chunks = []
         for chunk in root.GetChildren():
             particle = chunk.GetChild("Particles")
             proxy = chunk.GetChild("Proxy")
+            if not particle or not proxy:
+                continue
             points = UsdGeom.Points(particle)
-            baked = Vt.Vec3fArray(points.GetPointsAttr().Get())
+            raw_points = points.GetPointsAttr().Get()
+            if raw_points is None:
+                continue
+            baked = Vt.Vec3fArray(raw_points)
             def value(new_name, old_name):
                 attribute = chunk.GetAttribute(new_name) or chunk.GetAttribute(old_name)
                 return attribute.Get()
@@ -119,6 +135,9 @@ def compute(db):
             ))
             if not particle.GetAttribute("physxParticle:particleEnabled").Get() and not proxy.GetAttribute("physics:collisionEnabled").Get():
                 proxy.GetAttribute("physics:collisionEnabled").Set(True)
+
+    if not _chunks:
+        return True
 
     if _tick != 1 and _tick % interval:
         return True

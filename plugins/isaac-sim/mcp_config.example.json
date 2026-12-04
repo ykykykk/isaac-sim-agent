@@ -8,9 +8,9 @@
       ],
       "env": {
         "ISAAC_MCP_KIT_LOG_ROOT": "<USER_HOME>/.nvidia-omniverse/logs/Kit/Isaac-Sim Full/6.2",
-        "ISAAC_MCP_RUNTIME_STATE_FILE": "<LOCAL_APPDATA>/IsaacSim-MCP/6.2/runtime-8876.json",
+        "ISAAC_MCP_RUNTIME_STATE_FILE": "<LOCAL_APPDATA>/IsaacSim-MCP/6.2/runtime-8766.json",
         "ISAAC_MCP_HOST": "127.0.0.1",
-        "ISAAC_MCP_PORT": "8876",
+        "ISAAC_MCP_PORT": "8766",
         "ISAAC_MCP_TOOL_PROFILE": "thin",
         "ISAAC_MCP_TRANSPORT": "stdio",
         "PYTHONUTF8": "1"

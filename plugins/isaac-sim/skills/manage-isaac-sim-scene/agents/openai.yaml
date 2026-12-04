@@ -1,4 +1,4 @@
-interface:
-  display_name: "Isaac Sim Agent"
+interface:
+  display_name: "Isaac Sim Agent"
   short_description: "Edit Isaac Sim stages and USD composition"
   default_prompt: "Use $manage-isaac-sim-scene to complete the requested work on the active Isaac Sim stage."

@@ -29,7 +29,7 @@ PARTICLE_ROOT = None  # Example: "/World/ParticleTests/Pile_80mm/Particles"
 # capturing. A saved stage always writes back to its existing file.
 SAVE_AS_IF_UNSAVED = None
 
-_CAPTURE_KEY = "_bauma_physx_particle_bake_capture_v2"
+_CAPTURE_KEY = "_isaac_physx_particle_bake_capture_v2"
 
 
 def _local_stage_file(stage):
@@ -147,8 +147,13 @@ def _update_chunk_proxy(prim, positions):
     collision_attr = proxy.GetAttribute("physics:collisionEnabled")
     if not all((low_attr, high_attr, scale_attr, translate_attr, collision_attr)):
         raise RuntimeError(f"Incomplete chunk proxy metadata: {chunk.GetPath()}")
-    previous_span = np.asarray(high_attr.Get()) - np.asarray(low_attr.Get())
-    inset = np.maximum((previous_span - np.asarray(scale_attr.Get())) / 2, 0)
+    low_val = low_attr.Get()
+    high_val = high_attr.Get()
+    scale_val = scale_attr.Get()
+    if low_val is None or high_val is None or scale_val is None:
+        raise RuntimeError(f"Incomplete chunk proxy metadata: {chunk.GetPath()}")
+    previous_span = np.asarray(high_val) - np.asarray(low_val)
+    inset = np.maximum((previous_span - np.asarray(scale_val)) / 2, 0)
     low_attr.Set(Gf.Vec3f(*map(float, low)))
     high_attr.Set(Gf.Vec3f(*map(float, high)))
     translate_attr.Set(Gf.Vec3f(*map(float, (low + high) / 2)))
@@ -187,8 +192,9 @@ def _write_spawn_state(stage, prims, positions):
                 if offset_attr and offset_attr.Get() is not None:
                     padding = max(padding, float(offset_attr.Get()))
             if prim.GetTypeName() == "Points":
-                widths = prim.GetAttribute("widths").Get()
-                if widths:
+                widths_attr = prim.GetAttribute("widths")
+                widths = widths_attr.Get() if widths_attr else None
+                if widths is not None and len(widths) > 0:
                     padding = max(padding, float(max(widths)) / 2)
             extent_attr = prim.GetAttribute("extent")
             if extent_attr:

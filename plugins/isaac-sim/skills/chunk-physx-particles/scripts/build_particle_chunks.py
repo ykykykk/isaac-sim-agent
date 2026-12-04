@@ -54,18 +54,21 @@ def build(source_path, bucket_path, backup_path, *, chunk_size=5000, max_active=
     points = UsdGeom.Points(source).GetPointsAttr().Get()
     velocities = UsdGeom.Points(source).GetVelocitiesAttr().Get()
     widths = UsdGeom.Points(source).GetWidthsAttr().Get()
-    if not points or len(points) != len(velocities) or len(widths) not in (1, len(points)):
+    if not points or velocities is None or widths is None or len(points) != len(velocities) or len(widths) not in (1, len(points)):
         raise RuntimeError("Points, velocities, and widths must have compatible counts")
     coordinates = np.asarray(points)
     color = source.GetAttribute("primvars:displayColor").Get()
     if color and len(color) not in (1, len(points)):
         raise RuntimeError("Display colors must be constant or per particle")
     leaves = list(split(np.arange(len(points)), coordinates, chunk_size))
-    fluid = source.GetAttribute("physxParticle:fluid").Get()
+    fluid_raw = source.GetAttribute("physxParticle:fluid").Get()
+    fluid = False if fluid_raw is None else bool(fluid_raw)
     if fluid:
         raise RuntimeError("This chunk/proxy workflow is for granular particles, not fluids")
-    group = source.GetAttribute("physxParticle:particleGroup").Get()
-    self_collision = source.GetAttribute("physxParticle:selfCollision").Get()
+    group_raw = source.GetAttribute("physxParticle:particleGroup").Get()
+    group = 0 if group_raw is None else int(group_raw)
+    self_collision_raw = source.GetAttribute("physxParticle:selfCollision").Get()
+    self_collision = True if self_collision_raw is None else bool(self_collision_raw)
     density = source.GetAttribute("physics:density").Get()
     mass = source.GetAttribute("physics:mass").Get()
     source_transform = UsdGeom.Xformable(source).GetLocalTransformation()
@@ -117,7 +120,7 @@ def build(source_path, bucket_path, backup_path, *, chunk_size=5000, max_active=
             elif density is not None:
                 UsdPhysics.MassAPI.Apply(particle_prim).CreateDensityAttr(density)
 
-            # ponytail: inset boxes are coarse support; use surface proxies if edges prove inaccurate.
+            # Inset boxes are coarse support; use surface proxies if edges prove inaccurate.
             proxy = UsdGeom.Cube.Define(stage, path + "/Proxy")
             proxy.CreateSizeAttr(1.0)
             proxy.CreateVisibilityAttr("invisible")
