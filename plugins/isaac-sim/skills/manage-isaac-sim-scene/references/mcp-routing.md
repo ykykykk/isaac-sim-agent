@@ -58,8 +58,9 @@ server instead of assuming counts or constructing names from memory.
    not prove a live connection or support for a particular operation.
 3. Inspect prims and hierarchy via `query_prim`. Use `apply_stage_batch` for atomic
    `sublayer`, `composition_arc`, `variant`, `semantic`, and `attribute` edits
-   (`preview=true` by default returns a `plan_id` to validate before applying).
-   Read the actual schema for required arguments.
+   (each operation dict is keyed by `"operation"`, e.g. `"set_semantics"` or
+   `"set_attribute"`, and `preview=true` by default returns a `plan_id` to
+   validate before applying). Read the actual schema for required arguments.
 4. Use `execute_script` (and `reload_script` for reusable controllers) when `thin`
    named tools or `apply_stage_batch` do not cover the authorized operation (e.g.
    creating lights/materials/action graphs/sensors/physics joints via `pxr` /
